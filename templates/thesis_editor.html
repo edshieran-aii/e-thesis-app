@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Thesis Editor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .thesis-info {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        }
+
+        .thesis-info input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .toolbar {
+            background-color: #34495e;
+            padding: 12px;
+            border-radius: 5px 5px 0 0;
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar button {
+            padding: 8px 15px;
+            cursor: pointer;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .toolbar button:hover {
+            background-color: #2980b9;
+        }
+
+        .toolbar button.active {
+            background-color: #27ae60;
+        }
+
+        #editor {
+            border: 2px solid #bdc3c7;
+            border-top: none;
+            padding: 20px;
+            min-height: 500px;
+            background-color: white;
+            font-size: 16px;
+            line-height: 1.6;
+            border-radius: 0 0 5px 5px;
+        }
+
+        #editor:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .action-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-save {
+            padding: 12px 30px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .btn-save:hover {
+            background-color: #229954;
+        }
+
+        .btn-clear {
+            padding: 12px 30px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-clear:hover {
+            background-color: #c0392b;
+        }
+
+        .status-message {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .status-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .shortcut-info {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📚 E-Thesis Editor</h1>
+        <p>Write and Format Your Thesis Document</p>
+    </div>
+
+    <div class="container">
+        <div class="thesis-info">
+            <h3>Thesis Information</h3>
+            <input type="text" id="thesisTitle" placeholder="Thesis Title">
+            <input type="text" id="authorName" placeholder="Author Name">
+            <input type="text" id="advisorName" placeholder="Thesis Advisor">
+        </div>
+
+        <div class="toolbar">
+            <button onclick="makeBold()" title="Bold (Ctrl+B)"><b>B</b> Bold</button>
+            <button onclick="makeItalic()" title="Italic (Ctrl+I)"><i>I</i> Italic</button>
+            <button onclick="makeUnderline()" title="Underline (Ctrl+U)"><u>U</u> Underline</button>
+            <button onclick="makeHeading()">📋 Heading</button>
+            <button onclick="makeBulletList()">• Bullet List</button>
+            <button onclick="makeNumberedList()">1. Numbered List</button>
+            <button onclick="alignLeft()">⬅ Left</button>
+            <button onclick="alignCenter()">⬌ Center</button>
+            <button onclick="alignRight()">➡ Right</button>
+        </div>
+
+        <div id="editor" contenteditable="true">
+            <h2>Chapter 1: Introduction</h2>
+            <p>Start writing your thesis here... Select any text and use the formatting buttons above.</p>
+            <p>You can make text <i>italic</i>, <b>bold</b>, or <u>underlined</u>.</p>
+        </div>
+
+        <div class="shortcut-info">
+            <strong>⌨️ Keyboard Shortcuts:</strong>
+            Ctrl+B = Bold | Ctrl+I = Italic | Ctrl+U = Underline | Ctrl+S = Save
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-save" onclick="saveThesis()">💾 Save Thesis</button>
+            <button class="btn-clear" onclick="clearEditor()">🗑️ Clear All</button>
+        </div>
+
+        <div id="statusMessage" class="status-message"></div>
+    </div>
+
+    <script>
+        // Formatting functions
+        function makeItalic() {
+            document.execCommand('italic', false, null);
+        }
+
+        function makeBold() {
+            document.execCommand('bold', false, null);
+        }
+
+        function makeUnderline() {
+            document.execCommand('underline', false, null);
+        }
+
+        function makeHeading() {
+            document.execCommand('formatBlock', false, '<h3>');
+        }
+
+        function makeBulletList() {
+            document.execCommand('insertUnorderedList', false, null);
+        }
+
+        function makeNumberedList() {
+            document.execCommand('insertOrderedList', false, null);
+        }
+
+        function alignLeft() {
+            document.execCommand('justifyLeft', false, null);
+        }
+
+        function alignCenter() {
+            document.execCommand('justifyCenter', false, null);
+        }
+
+        function alignRight() {
+            document.execCommand('justifyRight', false, null);
+        }
+
+        // Save thesis content
+        function saveThesis() {
+            const content = document.getElementById('editor').innerHTML;
+            const title = document.getElementById('thesisTitle').value;
+            const author = document.getElementById('authorName').value;
+            const advisor = document.getElementById('advisorName').value;
+
+            const thesisData = {
+                title: title,
+                author: author,
+                advisor: advisor,
+                content: content
+            };
+
+            // Send to server
+            fetch('/save', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(thesisData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                showMessage('Thesis saved successfully! ✓', 'success');
+            })
+            .catch(error => {
+                showMessage('Error saving thesis', 'error');
+            });
+        }
+
+        // Clear editor
+        function clearEditor() {
+            if (confirm('Are you sure you want to clear all content?')) {
+                document.getElementById('editor').innerHTML = '<p>Start writing...</p>';
+            }
+        }
+
+        // Show status message
+        function showMessage(message, type) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = 'status-message ' + type;
+            statusDiv.style.display = 'block';
+
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // Keyboard shortcuts
+        document.getElementById('editor').addEventListener('keydown', function(e) {
+            if (e.ctrlKey) {
+                switch(e.key) {
+                    case 'i':
+                        e.preventDefault();
+                        makeItalic();
+                        break;
+                    case 'b':
+                        e.preventDefault();
+                        makeBold();
+                        break;
+                    case 'u':
+                        e.preventDefault();
+                        makeUnderline();
+                        break;
+                    case 's':
+                        e.preventDefault();
+                        saveThesis();
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

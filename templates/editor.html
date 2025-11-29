@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Editor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        #editor {
+            border: 2px solid #ccc;
+            padding: 15px;
+            min-height: 300px;
+            margin-top: 10px;
+            background-color: white;
+        }
+
+        .toolbar {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-right: 5px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Text Editor</h1>
+
+    <div class="toolbar">
+        <button onclick="makeBold()">Bold</button>
+        <button onclick="makeItalic()">Italic</button>
+        <button onclick="makeUnderline()">Underline</button>
+    </div>
+
+    <div id="editor" contenteditable="true">
+        Start typing here... Select text and click the buttons above to format!
+    </div>
+
+    <script>
+        function makeItalic() {
+            // This command makes selected text italic
+            document.execCommand('italic', false, null);
+        }
+
+        function makeBold() {
+            document.execCommand('bold', false, null);
+        }
+
+        function makeUnderline() {
+            document.execCommand('underline', false, null);
+        }
+
+        // Keyboard shortcut: Ctrl+I for italic
+        document.getElementById('editor').addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'i') {
+                e.preventDefault();
+                makeItalic();
+            }
+        });
+    </script>
+</body>
+</html>
